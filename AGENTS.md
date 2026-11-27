@@ -35,8 +35,8 @@ The binding workflow rules (plan first, confirm between parts) live in
   for confirmation, then archive to `_DOCS/04-development/plan/done.md`.
 - When the owner says **"implement changes"**, follow the change-request
   workflow: classify each entry in `_DOCS/04-development/changes.md` —
-  **design-related** changes are worked in `_DESIGN` first, **everything else**
-  is analyzed and planned first — record status in `changes.md`, stop for
+  **design-related** changes are worked in the design docs first, **everything
+  else** is analyzed and planned first — record status in `changes.md`, stop for
   confirmation, then archive to `_DOCS/04-development/plan/done.md`.
 
 ## Documentation is the source of truth
@@ -55,8 +55,8 @@ gap instead.
 ## Ground rules
 
 - Do not write code without an approved plan.
-- Do not edit `_DOCS` or `_DESIGN` silently to match code; a doc change is a
-  decision and needs the owner's agreement.
+- Do not edit `_DOCS` silently to match code; a doc change is a decision and
+  needs the owner's agreement.
 - Do not delete an open question to make work look finished.
 - Keep cross-references bidirectional and update the central index in the same
   change.

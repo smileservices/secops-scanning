@@ -53,9 +53,9 @@ the owner says **"implement changes"** (or points you at `changes.md`):
 
 1. **Classify** each listed change:
    - **Design-related** — anything that changes a layout, copy, or interaction
-     → **work in `_DESIGN` first**: update the rendering and the matching
-     `_DOCS` doc, get them reviewed, and only then implement production frontend
-     against them.
+     → **work in the design docs first**: update the rendering plan under
+     `_DOCS/04-development/design/` and the matching `_DOCS` doc, get them
+     reviewed, and only then implement production frontend against them.
    - **Anything else** — everything else → **analyze and plan first**:
      investigate and write findings + plan into
      `_DOCS/04-development/plan/wip.md`.

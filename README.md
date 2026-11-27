@@ -21,9 +21,7 @@ auditing, network monitoring, recon, validation).
 | Path | Job | Question it answers |
 |---|---|---|
 | [`_DOCS/`](_DOCS/) | Catalogue, decisions, plans, logs | *Which tool, and how do we run it?* |
-| [`_DESIGN/`](_DESIGN/) | Visual/UX laboratory (Jinja2 catalogue) | *What does the output / console look like?* |
-| [`_DEV/`](_DEV/) | Local environment (compose, proxy, config, seed) | *How do I run a profile locally?* |
-| [`_TEST/`](_TEST/) | End-to-end suite (Playwright against `_DEV`) | *Does the assembled profile work end to end?* |
+| [`scripts/`](scripts/) | Repeatable automation | *How do I run it the same way twice?* |
 
 Everything is intent-first: docs carry the contract, plans carry the next step,
 the log carries what actually happened, and agent instructions bind the workflow.
@@ -52,11 +50,8 @@ The binding rules live in [`CLAUDE.md`](CLAUDE.md); the agent contract is in
 ├── AGENTS.md              # agent instructions (entry point for AI agents)
 ├── CLAUDE.md              # hard workflow rules + project invariants
 ├── README.md              # this file
-├── .github/workflows/     # CI
-├── _DOCS/                 # catalogue, specification, decisions, plans, logs
-├── _DESIGN/               # design system + rendered catalogue
-├── _DEV/                  # local stack for running profiles
-└── _TEST/                 # Playwright end-to-end suite
+├── scripts/               # repeatable automation
+└── _DOCS/                 # catalogue, specification, decisions, plans, logs
 ```
 
 ## Licence

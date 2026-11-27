@@ -1,8 +1,7 @@
 # Local development
 
 The local scan host is prepared by [`../../02-runbooks/host-setup.md`](../../02-runbooks/host-setup.md).
-The repository's `_DEV/` directory is the compose scaffold; the actual tool
-stacks live under `~/secops/stacks/` and are pinned per runbook.
+The actual tool stacks live under `~/secops/stacks/` and are pinned per runbook.
 
 ## Baseline
 

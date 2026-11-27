@@ -1,14 +1,14 @@
 # runtime
 
 How the scan host runs: environments, local development, configuration, and
-secrets. If `_DEV/` is the **how to run it locally**, this folder is the **what
-the environments are and why they differ**.
+secrets. This folder is the **what the environments are and why they differ**,
+not the commands.
 
 ## Contents
 
 | File | Covers |
 |---|---|
-| `local-dev.md` | The `_DEV/` stack: services, ports, topology, quick start |
+| `local-dev.md` | The local scan host: services, ports, topology, quick start |
 | `environments.md` | local lab vs any production scanning host |
 | `secrets.md` | Where secrets come from in each environment, and who can read them |
 
@@ -22,6 +22,6 @@ the environments are and why they differ**.
 
 ## Local dev pointer
 
-The runnable stack lives in [`../../../_DEV/`](../../../_DEV/). Its README is
-the canonical quick start; this folder explains the environment, not the
-commands.
+Pinned tool stacks live under `~/secops/stacks/` on the prepared scan host; the
+commands that use them live in [`../../02-runbooks/`](../../02-runbooks/). This
+folder explains the environment, not the commands.

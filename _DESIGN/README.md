@@ -74,11 +74,7 @@ Add a row here when you add a screen template.
 
 | Template | Doc id | Route | Notes |
 | --- | --- | --- | --- |
-| `index.html` | — | `/screens/` | catalogue hub |
-| `dashboard.html` | `screen-dashboard` | `/` | targets, scans, findings |
-| `target-new.html` | `screen-target-new` | `/targets/new` | seeds, scope, authorization |
-| `scan-detail.html` | `screen-scan-detail` | `/scans/{id}` | progress + findings |
-| `finding-detail.html` | `screen-finding-detail` | `/findings/{id}` | evidence + triage |
+| `index.html` | — | `/` | catalogue hub |
 | `_template.html` | `screen-<slug>` | `</path>` | starter |
 
 ## How to edit a screen

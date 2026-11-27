@@ -2,9 +2,6 @@
 #
 # Routes are intentionally explicit: the browser only ever talks to this origin,
 # which keeps cookie scope and CORS identical to the deployed shape.
-#
-# The scanner's egress to targets is a SEPARATE path (the egress proxy), never
-# this ingress proxy. Do not add target routes here.
 
 :4000 {
 	encode zstd gzip
@@ -14,17 +11,17 @@
 	#     reverse_proxy api:8080
 	# }
 
-	# Console static assets (optional)
+	# Static site (optional)
 	# handle /static/* {
 	#     reverse_proxy static:80
 	# }
 
-	# Console dev server (optional)
+	# Frontend dev server (optional)
 	# handle {
 	#     reverse_proxy frontend:5173
 	# }
 
 	handle {
-		respond "SECOPS proxy is running. Wire API/console upstreams in _DEV/proxy/Caddyfile." 200
+		respond "APP_TEMPLATE proxy is running. Wire API/frontend upstreams in _DEV/proxy/Caddyfile." 200
 	}
 }

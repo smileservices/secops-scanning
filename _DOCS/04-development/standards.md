@@ -1,64 +1,54 @@
 # Development standards
 
-The project's coding and review conventions. Replace the example commands with
-the actual stack; keep the shape.
+Conventions for the docs, runbooks, and scripts in this repository.
 
-## Code organization
+## Documentation
 
-- Domain logic (targets, scope, authorizations, scans, checks, findings) lives in
-  domain packages; transport handlers stay thin.
-- **The egress proxy is the only component with a target-facing HTTP client.**
-  Every other component asks it. A raw HTTP client against a target elsewhere is
-  a review-reject.
-- Cross-cutting behaviour sits behind interfaces defined where they are
-  *consumed*; concrete adapters (database, queue, object storage, secret manager)
-  live in their own packages and are injected at wiring time.
-- Workers share domain packages with the API but are a separate process/binary.
-- Errors carry context across package boundaries; do not return naked errors.
+- **One owner per fact.** Tool metadata in `01-catalogue/tools/<slug>.md`,
+  commands in `02-runbooks/`, rationale in `03-architecture/decisions/`,
+  permission in `06-compliance/authorization-records.md`. Link, do not copy.
+- Every tool entry carries the frontmatter contract from
+  `01-catalogue/README.md`.
+- A runbook section uses the headings in `02-runbooks/_template.md`; do not
+  invent a new shape.
+- A doc that describes a tool or procedure must link to the tool entry and the
+  catalogue.
+
+## Scripts
+
+- Bash: `#!/usr/bin/env bash`, `set -euo pipefail`, quote variables.
+- Python: 3.11+, standard library first; no secrets in code or output.
+- One job per script; scanners write to `out/<profile>/`, never to `evidence/`.
+- Pin tool versions; record the tested version in the runbook.
 
 ## Review rules
 
-- Any change touching **authorization, scope, egress, credentials, evidence, or
-  tenancy** references the relevant doc (threat model, security guards, ADR) and
-  gets a second look.
-- A change that alters an architecture invariant requires an ADR first.
-- Schema changes state their data/compliance impact in the migration.
-- A new check is reviewed for destructiveness and request budget before merge.
+- A change touching authorization, egress, credentials, or evidence references
+  the relevant doc and gets a second look.
+- A change to an architecture invariant requires an ADR first.
+- A new tool needs a licence, a safety class, a runbook, and a catalogue row in
+  the same change.
 
-## Planning & workflow
+## Planning and workflow
 
-- Active development and intent are tracked in `plan/`:
-  - `queue.md`: the main milestone queue.
-  - `wip.md`: the active detailed plan for the current part.
+- Active work and intent are tracked in `plan/`:
+  - `queue.md`: the milestone queue.
+  - `wip.md`: the active detailed plan.
   - `done.md`: completed plan archives.
-- Actual landed outcomes, verification states, and deviations are logged in
-  [`log.md`](log.md).
-- No code is written without an approved plan.
+- Actual outcomes, verification, and deviations are logged in [`log.md`](log.md).
+- No code or runbook is written without an approved plan.
 
-## Migrations
+## Checks
 
-- Every schema change goes through the single versioned migration tool.
-- No manual DDL in any environment.
-- Migrations touching evidence, credentials, or findings state their privacy and
-  irreversibility impact in a comment.
-
-## Testing (baseline)
-
-- Unit tests are the fast entry point (`<command>`).
-- Integration tests run against real dependencies via a compose profile.
-- End-to-end is [`_TEST/`](../../_TEST/) (Playwright; drives the console and API
-  against the authorized `_DEV` target).
-- **Mandatory negative tests:** an unauthorized scan is refused; an out-of-scope
-  request is denied at egress; a private-range target is blocked.
-- Golden-vector tests are mandatory for scope evaluation and URL normalization.
-- Test fixtures contain synthetic data and the local Juice Shop only.
-
-## Lint & typecheck
-
-Replace with the project's real commands; run them before declaring work done.
+Run before declaring work done:
 
 ```sh
-<lint command>
-<typecheck command>
-<test command>
+python3 scripts/validate_catalogue.py
+# optional: markdown link check over _DOCS
+# optional: shellcheck scripts/*.sh, python3 -m py_compile scripts/*.py
 ```
+
+- Frontmatter and links must pass `validate_catalogue.py`.
+- A runbook is `draft` until it has been executed end to end against an
+  authorized target.
+- Test data is synthetic; never copy production scan output into a fixture.

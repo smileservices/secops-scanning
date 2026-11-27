@@ -4,14 +4,13 @@ Status legend: `[ ]` planned · `[~]` in progress · `[x]` done · `[!]` blocked
 
 ## Open
 
-- [ ] **OPS-1 — Provisioning from code** — one command brings up a clean
-  environment; exit criteria in `../devops_goal.md`.
-- [ ] **OPS-2 — Backups & restore** — DB + evidence store; exercise a restore.
-- [ ] **OPS-3 — Safety observability** — dashboards/alerts for scope denies,
-  redaction failures, stuck scans, auth expiry.
-- [ ] **OPS-4 — Incident runbooks** — scope-enforcement failure, redaction
-  failure, suspected unauthorized scan.
+- [ ] **Wire the schedules and feed updates.** Turn
+  `../schedules.md` and `../feed-updates.md` into cron entries and record the
+  last successful feed date.
+- [ ] **First verified run.** Support milestone M5: install the starter stack
+  and run the first profile against an authorized lab target.
 
 ## Deferred
 
-- Multi-region deployment — revisit after v1.
+- **Multi-host scans** — one host is enough until a profile is verified.
+- **Evidence encryption at rest** — decide the store before scaling retention.

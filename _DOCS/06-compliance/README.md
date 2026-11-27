@@ -1,35 +1,23 @@
 # 06-compliance
 
-Legal, privacy, and compliance artefacts for `SECOPS`. Keep the **data
-inventory** and the **authorization record** authoritative: together they turn
-"we scan responsibly" into a checkable claim.
+Authorization, rules of engagement, data handling, and licensing. For a scanning
+toolbox, compliance starts with permission to touch a target.
 
-## Suggested files
+## Contents
 
 | File | Covers |
 |---|---|
-| `authorization-records.md` | What a valid authorization is, evidence, and audit |
-| `data-inventory.md` | Every store/column with target or personal data, purpose, retention |
-| `retention-schedule.md` | How long each class of data (evidence, findings, audit) is kept |
-| `gdpr.md` | Lawful basis, controller/processor role, subject rights |
-| `breach-runbook.md` | Detection, containment, notification |
-| `erasure-runbook.md` | How an erasure request is executed and proven |
-| `processor-dpas.md` | Third-party processors and DPA status |
+| `authorization-records.md` | Per-target permission, scope, window, owner |
+| `rules-of-engagement.md` | What may run, intrusive restrictions, stop conditions |
+| `data-handling.md` | Evidence, secrets, and scan-output retention and redaction |
+| `licensing.md` | Per-tool licence obligations and the commercial-reference list |
 
 ## Rules
 
-- A new personal-data or target-data column requires an inventory entry in the
-  same change (guard G26).
-- Append-only/audit data has an explicit legal basis and retention rule.
-- **An authorization record is the lawful basis for contacting a target.** If it
-  is missing, expired, or does not match the scope, the scan is not lawful — no
-  policy setting can override that.
-- Test and fixture data is synthetic (guard G27); the only non-synthetic dev
-  target is the intentionally vulnerable Juice Shop.
-- Erasure workflows are audited; the audit record itself is retained.
-
-## Open questions
-
-- [ ] Are we a controller or a processor of the target data captured in
-  evidence? — OQ-13, blocker.
-- [ ] How long may evidence be retained given it can contain target PII? — OQ-9.
+- **No authorization record, no scan.** A record must cover the target's scope
+  and be current.
+- Intrusive tools require separate, explicit authorization.
+- Scan output, credentials, and OSINT are sensitive; redact before sharing.
+- Licence facts live in the tool entry; obligations live in `licensing.md`.
+- Do not add a data class or retention rule silently; change this folder and the
+  tool/runbook that produces it in the same change.

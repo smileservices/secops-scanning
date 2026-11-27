@@ -1,0 +1,34 @@
+---
+id: tool-john
+name: John the Ripper
+capability: validation
+tenable_equivalent: none (exploit validation)
+licence: GPL-2.0
+self_hosted: true
+intrusive: true
+install: apt
+version_tested: ""
+runbook: ../../../02-runbooks/profiles/validation.md
+script: none
+status: proposed
+updated: 2026-11-27
+---
+
+# John the Ripper
+
+Password hash cracking.
+
+## Why it is in the catalogue
+
+Maps to **Validation and exploitation (authorized only)** and is used in the
+[`validation.md` profile runbook](../../../02-runbooks/profiles/validation.md).
+
+## Safety
+
+Intrusive. Authorized lab targets only; never include this in a default profile.
+
+## Links
+
+- Runbook: [`profiles/validation.md`](../../../02-runbooks/profiles/validation.md)
+- Profile registry: [profiles.md](../../profiles.md)
+- Catalogue row: [catalogue.md](../../catalogue.md)

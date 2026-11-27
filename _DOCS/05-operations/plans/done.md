@@ -2,4 +2,4 @@
 
 Newest first.
 
-_No completed operations plans yet._
+- None yet.

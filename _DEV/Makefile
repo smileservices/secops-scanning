@@ -16,13 +16,8 @@ up: env ## Start dependencies + proxy
 	$(COMPOSE) up -d --wait
 
 .PHONY: up-full
-up-full: env ## Start everything, including scanner app containers (if defined)
+up-full: env ## Start everything, including app containers (if defined)
 	$(COMPOSE) --profile full up -d --wait
-
-.PHONY: target
-target: env ## Start the authorized vulnerable target (Juice Shop) on :3000
-	$(COMPOSE) --profile target up -d --wait target
-	@echo "authorized target: http://127.0.0.1:$${TARGET_PORT:-3000}"
 
 .PHONY: down
 down: ## Stop containers, keep volumes
@@ -41,7 +36,7 @@ ps: ## Show container status
 	$(COMPOSE) ps
 
 .PHONY: seed
-seed: ## Run seed scripts from _DEV/seed/ (e.g. dev authorization)
+seed: ## Run seed scripts from _DEV/seed/
 	@for f in seed/*.sh; do [ -e "$$f" ] || continue; echo "== $$f"; sh "$$f"; done
 
 .PHONY: e2e-deps
@@ -53,10 +48,9 @@ e2e: ## Run the end-to-end suite against the running stack
 	cd ../_TEST && npm test
 
 .PHONY: e2e-full
-e2e-full: up-full target ## Bring the stack up (with target), then run e2e
+e2e-full: up-full ## Bring the stack up, then run the end-to-end suite
 	$(MAKE) e2e
 
-.PHONY: status
-status: ## Ping the proxy and the authorized target
-	@curl -fsS http://localhost:$${APP_PORT:-4000}/ >/dev/null && echo "proxy ok" || echo "proxy DOWN"
-	@curl -fsS http://127.0.0.1:$${TARGET_PORT:-3000}/ >/dev/null && echo "target ok" || echo "target DOWN"
+.PHONY: site
+site: ## Build the static site, if one exists
+	@test -d ../homepage && python3 ../homepage/build.py || echo "no static site configured"

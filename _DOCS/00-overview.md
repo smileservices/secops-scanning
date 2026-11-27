@@ -1,4 +1,4 @@
-# `SECOPS` — Overview
+# SECOPS — Overview
 
 <!--
   The overview is the front door. Keep it short: thesis, why it matters,
@@ -7,55 +7,58 @@
 
 ## Thesis
 
-`SECOPS` is a **self-hosted, authorization-first web application security
-scanner** (DAST). It crawls an authorized web target, runs a curated, versioned
-catalogue of non-destructive checks, and reports **only verified findings** — each
-one backed by a replayable request/response pair and actionable remediation. It
-separates *discovery* (crawl), *execution* (checks), *proof* (evidence), and
-*judgement* (triage) so that a finding is never an unsubstantiated guess and a
-scan never becomes an unauthorized attack.
+SECOPS is a **curated, self-hosted catalogue of open-source security scanning
+tools, guides, and scripts**. It does not ship a single product or send scan data
+to a third party: it documents how to install each tool locally, how to run it
+against an authorized target, and how to keep reproducible evidence from its
+output. Tools are grouped by the capability they provide — network vulnerability
+scanning, web application scanning, container/SBOM analysis, cloud and
+Kubernetes posture, SAST/SCA, host auditing, and network monitoring — so a small
+team can assemble a local scanning profile without a commercial suite.
 
-Core terms: **Target** is a web application defined by seed URLs, a scope, and an
-authorization record. **Scope** is the allow-list beyond which no request may be
-sent. **Authorization** is the time-bounded, owner-attested permission to scan.
-**Scan** is one execution of a **scan profile**; a **check** emits candidates; a
-**finding** is a verified, evidenced vulnerability. Services and boundaries: see
-ADR-0001..0003 in [`02-architecture/decisions/`](02-architecture/decisions/).
+Core terms: a **tool** is one installable scanner or analyser; a **profile** is a
+named combination of tools that answers one scanning goal (for example network
+exposure or container supply chain); a **runbook** is the step-by-step local
+install/run procedure; a **script** wraps a tool for repeatable runs; **evidence**
+is the output a run leaves behind, with its provenance. The catalogue lives in
+[`01-catalogue/catalogue.md`](01-catalogue/catalogue.md).
 
 ## Why it matters
 
-- **Trust is the product.** A scanner that touches an unauthorized host or
-  reports a bug it cannot prove is worse than no scanner. Authorization-first
-  (ADR-0001), egress-enforced scope (ADR-0002), and evidence-backed findings
-  (ADR-0003) are the differentiators, not features.
-- **Small teams need repeatable web coverage** without exporting their attack
-  surface to a third party. Self-hosting keeps targets, credentials, and
-  evidence on infrastructure the owner controls. See
-  [`01-product/core/`](01-product/core/).
-- **CI needs a trustworthy gate.** A pipeline fails on severity, not on a
-  narrative. Findings carry machine-readable severity, CWE, and location so the
-  gate is deterministic. See `flow-ci-scan`.
-- **Known critical risk** — the scanner sits inside networks and holds target
-  credentials, so it is itself a high-value pivot. Mitigation and residual risk
-  live in [`02-architecture/threat-model.md`](02-architecture/threat-model.md).
+- **Self-hosted by default** — targets, credentials, and scan output stay on
+  infrastructure the owner controls. No SaaS scanner sees the attack surface.
+- **Open source first** — every catalogue entry states its licence and install
+  path; commercial tools such as Tenable/Nessus appear only as reference or
+  free-tier options, never as the default. See
+  [`01-catalogue/`](01-catalogue/).
+- **Reproducible runs** — a profile plus its runbook must reproduce the same
+  invocation locally or in CI; a tool that cannot be installed and run from its
+  documented steps is not part of the catalogue.
+- **Authorized-only scanning** — no target is scanned without written
+  authorization. Exploit and validation tools are clearly separated from safe,
+  read-only scanners. See [`03-architecture/threat-model.md`](03-architecture/threat-model.md).
+- **Known critical risk** — many of these tools are powerful and some are
+  intrusive. The enforceable guardrails live in
+  [`04-development/security-guards.md`](04-development/security-guards.md).
 
 ## Reading order
 
 | Section | What's in it |
 |---|---|
-| [01-product/](01-product/) | Use cases, personas, domain model, flows, states, sequences, screens |
-| [02-architecture/](02-architecture/) | Components, service boundaries, ADRs, spikes, threat model |
-| [03-runtime/](03-runtime/) | Environments, local dev, secrets, browser security headers |
-| [04-development/](04-development/) | **Approved plan** (`plan/queue.md`) · **build status** (`log.md`) · standards · guards |
-| [05-operations/](05-operations/) | Deployment and operations of the scanner itself |
-| [06-compliance/](06-compliance/) | Authorization records, data inventory, retention, privacy |
+| [01-catalogue/](01-catalogue/) | Tool inventory, profiles, excluded tools |
+| [02-runbooks/](02-runbooks/) | Install/run procedures per tool or profile |
+| [03-architecture/](03-architecture/) | Lab topology, ADRs, spikes, threat model |
+| [04-development/](04-development/) | **Approved plan** (`plan/queue.md`) · **build status** (`log.md`) · scripts · standards · guards |
+| [05-operations/](05-operations/) | Runtime, deployment, schedules, feed updates |
+| [06-compliance/](06-compliance/) | Authorization records, rules of engagement, data handling, licensing |
 | [07-open_questions/](07-open_questions/) | Every unresolved question in one inventory |
 
-## How this documentation is used
+## How this catalogue is used
 
-1. Draw the product flow before the screen, the screen before the code.
-2. Record a decision as an ADR before implementing it.
-3. Keep `04-development/log.md` honest: landed, verified, deliberately not done.
-4. When in doubt about scope or authorization, write less code and more spec.
-5. Never implement a request path that the docs cannot point to an authorization
-   and a scope-enforcement check for.
+1. Pick the capability you need in
+   [`01-catalogue/catalogue.md`](01-catalogue/catalogue.md).
+2. Confirm you are authorized to scan the target before installing or running
+   anything intrusive.
+3. Follow or write the tool's runbook; pin the version and the invocation.
+4. Store the run's output as evidence and record what was verified.
+5. Keep `04-development/log.md` honest: landed, verified, deliberately not run.

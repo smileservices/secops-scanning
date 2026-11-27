@@ -11,8 +11,8 @@ Status: `[ ]` open · `[~]` in progress · `[x]` done · `[!]` blocked.
 
 ## Open
 
-_No open change requests._
+- None.
 
 ## Done
 
-_No completed changes yet._
+- None.

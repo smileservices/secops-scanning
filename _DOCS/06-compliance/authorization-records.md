@@ -1,44 +1,33 @@
 # Authorization records
 
-The authorization record is the **lawful basis** and **safety gate** for
-contacting a target. This document defines what a valid record contains and how
-it is evidenced and audited. Enforcement lives in ADR-0001 and the egress proxy.
+Every target needs a record before any tool touches it. A record is the
+permission, the scope, and the time window in one place.
 
-## A valid authorization contains
+## Register
 
-| Field | Meaning | Enforced where |
-|---|---|---|
-| `engagement_id` | Tenant that owns the target | API, every query |
-| `target_id` | Exact target | API, egress |
-| `scope_digest` | Hash of the exact scope rules | API (activation), egress (per request) |
-| `valid_from` / `valid_until` | Window during which scanning is permitted | Preflight + egress |
-| `attested_by` | Identity of the owner who granted permission | API, audit |
-| `attested_at` | When | Audit |
-| `artifact` | Signed record / DNS proof / document reference | Audit |
-| `state` | Draft / Active / Expired / Revoked | Preflight + egress |
+| ID | Target | Scope | Window | Owner / attestation | Profiles | Evidence | Status |
+|---|---|---|---|---|---|---|---|
+| `AUTH-0001` | `<example.internal>` | `10.0.0.0/24`, tcp/80,443 | `<start>–<end>` | `<name>, written email` | network-baseline | `evidence/AUTH-0001/` | active |
 
-## Evidence of permission
+## What a record must contain
 
-- The record must reference an **owner attestation**: a signed authorization
-  (e.g. signed statement or token) and/or a DNS TXT proof of control, depending
-  on OQ-1.
-- The attestation is retained with the record and never edited; renewing creates
-  a new record.
-
-## Audit
-
-- Creating, renewing, and revoking an authorization writes an append-only audit
-  event.
-- Every scan's audit trail references the authorization id and scope digest it
-  ran under, so scanning can be proven lawful after the fact.
-- Revocation immediately affects running scans (they pause; egress denies).
+- **Target** — host, domain, CIDR, or image, named exactly.
+- **Scope** — schemes, hosts, ports, paths, and HTTP methods that may be touched.
+  Out of scope means *never requested*.
+- **Window** — start and end. Expired means stop.
+- **Owner and attestation** — who granted permission and in what artifact
+  (email, ticket, signed form).
+- **Profiles** — which profiles are allowed. Intrusive profiles need a separate
+  line.
+- **Evidence** — where the run's output lives.
+- **Status** — `active`, `expired`, `revoked`.
 
 ## Rules
 
-- No editing of an active authorization; only create, renew, expire, revoke.
-- A scope change requires a new attestation and a new digest.
-- The artifact may contain identifying data; store it encrypted and access-log it.
-
-## Open questions
-
-- [ ] Accepted attestation format(s) and maximum validity — OQ-1, blocker.
+- **No record, no scan.** The runbook must name the record ID.
+- A scope change is a new record or an explicit amendment with a date; never a
+  silent edit.
+- An expired or revoked record stops all runs, including scheduled ones.
+- Keep the attestation artifact with the record; a link is not proof.
+- Intrusive authorization names the exact target and window; "the lab" is not a
+  scope.

@@ -1,49 +1,39 @@
-# SECOPS — web application security scanner
+# SECOPS — self-hosted security tooling
 
-SECOPS is a self-hosted, **authorization-first** dynamic application security
-testing (DAST) scanner for web applications. It crawls an in-scope target, runs a
-curated catalogue of safe, rate-limited checks, and reports **only verified
-findings backed by reproducible evidence**. It exists so a small security team
-can get repeatable web coverage — locally, on a schedule, and in CI — without
-shipping a third party their attack surface.
+SECOPS is a curated collection of **existing open-source security tools**, the
+**guides** that explain how to install and run them locally, and the **scripts**
+that make runs repeatable. It is not a scanner product: it is the catalogue,
+runbooks, and guardrails for assembling a local scanning stack without shipping
+an attack surface to a third party.
 
-This repository is **documented first, planned before it is built, and worked by
-both humans and AI agents**. The layout is adapted for a security tool: the
-scanner's safety contracts are specification, and its target is evidence.
+The inventory is in
+[`_DOCS/01-catalogue/catalogue.md`](_DOCS/01-catalogue/catalogue.md),
+grouped by the Tenable capability each tool replaces (network vulnerability
+scanning, web scanning, container/SBOM, cloud/Kubernetes, SAST/SCA, host
+auditing, network monitoring, recon, validation).
+
+> **Authorize first.** Never run any of these tools against a system you do not
+> own or have written permission to test. Intrusive and exploit tools are marked
+> and kept separate from safe, read-only scanners.
 
 ## Working areas
 
 | Path | Job | Question it answers |
 |---|---|---|
-| [`_DOCS/`](_DOCS/) | Specification, decisions, plans, logs | *What are we scanning for, and why?* |
-| [`_DESIGN/`](_DESIGN/) | Visual/UX laboratory (Jinja2 catalogue) | *What does the scanner's console look like?* |
-| [`_DEV/`](_DEV/) | Local stack + an authorized vulnerable target | *How do I run and test it locally?* |
-| [`_TEST/`](_TEST/) | End-to-end suite (Playwright, real browser + API) | *Does it actually find the bug and refuse the out-of-scope one?* |
+| [`_DOCS/`](_DOCS/) | Catalogue, decisions, plans, logs | *Which tool, and how do we run it?* |
+| [`_DESIGN/`](_DESIGN/) | Visual/UX laboratory (Jinja2 catalogue) | *What does the output / console look like?* |
+| [`_DEV/`](_DEV/) | Local environment (compose, proxy, config, seed) | *How do I run a profile locally?* |
+| [`_TEST/`](_TEST/) | End-to-end suite (Playwright against `_DEV`) | *Does the assembled profile work end to end?* |
 
 Everything is intent-first: docs carry the contract, plans carry the next step,
 the log carries what actually happened, and agent instructions bind the workflow.
 
-## Non-negotiable product rules
-
-1. **No scan without a current authorization record.** A target cannot be
-   scanned unless an authorization covers its scope and is still valid.
-2. **Scope is enforced on the wire, not just in the scheduler.** The egress
-   layer refuses any request to a host, path, or method outside the allow-list.
-3. **Checks are non-destructive by default.** No payload may delete data, mutate
-   business state beyond a reversible, documented artifact, or degrade the
-   target's availability.
-4. **A finding requires evidence.** No request/response proof, no finding — an
-   unverified candidate is an *observation*, not a *finding*.
-5. **Target credentials and evidence are secrets.** Encrypted at rest, never
-   logged, never rendered into reports unredacted.
-
 ## Reading order
 
 1. [`_DOCS/00-overview.md`](_DOCS/00-overview.md) — thesis and scope.
-2. [`_DOCS/01-product/`](_DOCS/01-product/) — flows, states, sequences, screens.
-3. [`_DOCS/02-architecture/`](_DOCS/02-architecture/) — boundaries, ADRs, threat model.
-4. [`_DOCS/04-development/plan/queue.md`](_DOCS/04-development/plan/queue.md) — the approved plan.
-5. [`_DOCS/04-development/log.md`](_DOCS/04-development/log.md) — where the build actually is.
+2. [`_DOCS/01-catalogue/catalogue.md`](_DOCS/01-catalogue/catalogue.md) — the tools.
+3. [`_DOCS/04-development/plan/queue.md`](_DOCS/04-development/plan/queue.md) — the approved plan.
+4. [`_DOCS/04-development/log.md`](_DOCS/04-development/log.md) — what actually runs today.
 
 ## How work happens
 
@@ -55,17 +45,6 @@ The binding rules live in [`CLAUDE.md`](CLAUDE.md); the agent contract is in
 3. Implement one part at a time.
 4. Log what landed, verify it, update status, then **stop for confirmation**.
 
-## Start locally
-
-```sh
-cd _DEV && cp .env.example .env && make up && make target
-```
-
-`make up` starts the scanner's dependencies; `make target` starts a deliberately
-vulnerable OWASP Juice Shop instance that is **explicitly authorized for local
-scanning**. Never point this tool at a system you do not own or have written
-permission to test.
-
 ## Layout
 
 ```text
@@ -74,12 +53,13 @@ permission to test.
 ├── CLAUDE.md              # hard workflow rules + project invariants
 ├── README.md              # this file
 ├── .github/workflows/     # CI
-├── _DOCS/                 # specification, decisions, plans, logs
-├── _DESIGN/               # design system + rendered screen catalogue
-├── _DEV/                  # local scanner stack + authorized test target
+├── _DOCS/                 # catalogue, specification, decisions, plans, logs
+├── _DESIGN/               # design system + rendered catalogue
+├── _DEV/                  # local stack for running profiles
 └── _TEST/                 # Playwright end-to-end suite
 ```
 
-## License
+## Licence
 
-Add the project's license here.
+Add the project's license here. Each catalogued tool keeps its own licence; see
+the catalogue for the version-pinned terms.

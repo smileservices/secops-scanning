@@ -1,8 +1,8 @@
 {
-  "name": "secops-e2e",
+  "name": "<project-slug>-e2e",
   "version": "1.0.0",
   "private": true,
-  "description": "End-to-end suite: drives the scanner console/API and the authorized _DEV target.",
+  "description": "End-to-end suite: drives the real flows through the app against the _DEV stack.",
   "scripts": {
     "test": "playwright test",
     "test:headed": "playwright test --headed",

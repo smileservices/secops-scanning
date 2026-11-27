@@ -7,13 +7,10 @@ workflow in [`../../CLAUDE.md`](../../CLAUDE.md).
 
 Status: `[ ]` open · `[~]` in progress · `[x]` fixed · `[!]` blocked.
 
-> A **scope, authorization, or egress** defect is P0: report immediately, stop
-> probing, and land a regression test before the fix.
-
 ## Open
 
-_No open bugs._
+- None.
 
 ## Fixed
 
-_No fixed bugs yet._
+- None.

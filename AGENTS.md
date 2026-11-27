@@ -39,33 +39,18 @@ The binding workflow rules (plan first, confirm between parts) live in
   is analyzed and planned first — record status in `changes.md`, stop for
   confirmation, then archive to `_DOCS/04-development/plan/done.md`.
 
-## Security is the product
-
-SECOPS is itself a privileged security tool. Before touching scan, scope,
-credential, egress, or evidence code, read:
-
-- `_DOCS/04-development/security-guards.md` — enforceable rules (G-numbers).
-- `_DOCS/02-architecture/threat-model.md` — assets, adversaries, boundaries.
-- `_DOCS/02-architecture/decisions/` — authorization-first (ADR-0001),
-  egress scope enforcement (ADR-0002), evidence-backed findings (ADR-0003).
-
-The absolute rule: **no code path may cause an HTTP request to a target that is
-not covered by a valid authorization and inside the scan scope.** This is a
-security defect, not a feature bug.
-
 ## Documentation is the source of truth
 
-- Product intent: `_DOCS/01-product/` (flows, states, sequences, screens).
-- Architecture intent: `_DOCS/02-architecture/` (services, ADRs, spikes).
-- Safety/authorization contract: `_DOCS/02-architecture/threat-model.md` and
-  `_DOCS/04-development/security-guards.md`.
+- Product intent: `_DOCS/01-catalogue/` (tool inventory, profiles) and
+  `_DOCS/02-runbooks/` (install/run procedures).
+- Architecture intent: `_DOCS/03-architecture/` (lab topology, ADRs, spikes).
 - Current build status: `_DOCS/04-development/log.md`.
 - Approved plan: `_DOCS/04-development/plan/wip.md` and `queue.md`.
 - Unresolved questions: `_DOCS/07-open_questions/index.md`.
 
-If code and a diagram disagree, say so explicitly rather than silently picking
-one. Never invent a flow step, state, or transition that the docs do not
-describe; flag the gap instead.
+If code and a doc disagree, say so explicitly rather than silently picking one.
+Never add a tool, profile, or run step that the docs do not describe; flag the
+gap instead.
 
 ## Ground rules
 
@@ -76,5 +61,3 @@ describe; flag the gap instead.
 - Keep cross-references bidirectional and update the central index in the same
   change.
 - Run the project's lint/typecheck/test commands before declaring work done.
-- Never add a check that can destroy or mutate target data without an ADR and an
-  owner decision. "It worked in the lab" is not consent.

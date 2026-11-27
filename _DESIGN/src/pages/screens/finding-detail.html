@@ -1,0 +1,50 @@
+{% extends "layouts/screen.html" %}
+{% block title %}Finding detail — SECOPS design{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <p class="eyebrow">Finding</p>
+    <h1>Reflected XSS in search</h1>
+    <p class="lede">High severity · high confidence · Acme storefront · /search?q= · Confirmed</p>
+  </header>
+
+  <section class="card" aria-labelledby="summary" data-testid="finding-detail">
+    <h2 id="summary">What we proved</h2>
+    <p>The <code>q</code> parameter is reflected into the response without encoding, so a
+      crafted URL executes script in the victim's browser. Impact: session theft and
+      action-on-behalf. CWE-79 · OWASP A03:2021.</p>
+  </section>
+
+  <section class="card" aria-labelledby="evidence" style="margin-top:16px">
+    <h2 id="evidence">Evidence</h2>
+    <p class="note"><strong>Evidence is redacted. Credentials and session data are never shown.</strong></p>
+    <table class="table">
+      <thead><tr><th>Request</th><th>Response</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>GET /search?q=&lt;script&gt;…&lt;/script&gt;</code></td>
+          <td><code>&lt;p&gt;No results for &lt;script&gt;…&lt;/script&gt;&lt;/p&gt;</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:12px">Replayable evidence id <code>ev_01H…</code> · content hash verified.</p>
+  </section>
+
+  <section class="card" aria-labelledby="remediation" style="margin-top:16px">
+    <h2 id="remediation">Remediation</h2>
+    <p>Context-aware output encoding for the <code>q</code> parameter; keep a strict CSP as defense in depth.</p>
+  </section>
+
+  <section class="card" aria-labelledby="triage" style="margin-top:16px">
+    <h2 id="triage">Triage</h2>
+    <p class="field"><label for="rationale">Rationale</label><input id="rationale" type="text" placeholder="Required: explain this decision."></p>
+    <div class="actions">
+      <button class="button" type="button">Confirm</button>
+      <button class="button button--ghost" type="button">False positive</button>
+      <button class="button button--ghost" type="button">Accept risk</button>
+    </div>
+    <p class="note" style="margin-top:12px">Accepting risk requires engagement owner sign-off and expires on a set date.</p>
+    <div class="actions" style="margin-top:16px">
+      <a class="button button--ghost" href="{{ root }}screens/scan-detail.html">Back to scan</a>
+    </div>
+  </section>
+{% endblock %}

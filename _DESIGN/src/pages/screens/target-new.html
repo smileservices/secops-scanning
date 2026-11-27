@@ -1,0 +1,52 @@
+{% extends "layouts/screen.html" %}
+{% block title %}New target — SECOPS design{% endblock %}
+{% block content %}
+  <header class="page-header">
+    <p class="eyebrow">Target onboarding</p>
+    <h1>New target + authorization</h1>
+    <p class="lede">Declare a target, its scope allow-list, and the owner attestation that permits scanning.</p>
+  </header>
+
+  <form data-testid="target-new" onsubmit="return false">
+    <section class="card" aria-labelledby="identity">
+      <h2 id="identity">Identity</h2>
+      <div class="stack">
+        <p class="field"><label for="name">Name</label><input id="name" type="text" value="Acme storefront"></p>
+        <p class="field"><label for="desc">Description</label><input id="desc" type="text" value="Customer-facing shop"></p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="seeds" style="margin-top:16px">
+      <h2 id="seeds">Seed URLs</h2>
+      <div class="stack">
+        <p class="field"><label for="seed">Seed URL</label><input id="seed" type="url" value="https://shop.acme.test/"></p>
+        <p class="note">Add one or more seeds. Every one must match a scope rule below.</p>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="scope" style="margin-top:16px">
+      <h2 id="scope">Scope (allow-list)</h2>
+      <div class="stack">
+        <p class="field"><label for="host">Host</label><input id="host" type="text" value="shop.acme.test"></p>
+        <p class="field"><label for="path">Path prefix</label><input id="path" type="text" value="/"></p>
+        <p class="field"><label for="methods">Methods</label><input id="methods" type="text" value="GET, HEAD"></p>
+      </div>
+      <p class="note" style="margin-top:12px"><strong>Only URLs matching these rules will ever be requested. Everything else is denied.</strong></p>
+    </section>
+
+    <section class="card" aria-labelledby="auth" style="margin-top:16px">
+      <h2 id="auth">Authorization</h2>
+      <div class="stack">
+        <p class="field"><label for="window">Valid until</label><input id="window" type="date" value="2027-01-31"></p>
+        <label><input type="checkbox" checked> I confirm I am authorized to test this target within the scope above.</label>
+        <p class="note">Authorization is bound to scope digest <code>sha256:8f3c…a91d</code>.</p>
+      </div>
+    </section>
+
+    <div class="actions" style="margin-top:24px">
+      <button class="button" type="submit">Activate target</button>
+      <a class="button button--ghost" href="{{ root }}screens/dashboard.html">Cancel</a>
+    </div>
+    <p class="note" style="margin-top:12px">If the authorization is inactive or does not cover the scope, activation is blocked.</p>
+  </form>
+{% endblock %}

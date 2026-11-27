@@ -1,0 +1,90 @@
+{% extends "layouts/screen.html" %}
+{% block title %}SECOPS design catalogue{% endblock %}
+{% block content %}
+  <h1>SECOPS design catalogue</h1>
+  <p class="lede">
+    Visual laboratory for the scanner console. One template per <code>_DOCS</code>
+    screen doc; the docs win on behaviour, this catalogue wins on composition.
+    Data is synthetic; nothing here scans anything.
+  </p>
+
+  <section class="card-grid" aria-label="Screens">
+    <article class="card">
+      <h2>Dashboard</h2>
+      <p>Targets, recent scans, and open findings by severity.</p>
+      <a class="button" href="{{ root }}screens/dashboard.html">Open dashboard</a>
+    </article>
+    <article class="card">
+      <h2>New target</h2>
+      <p>Seeds, scope allow-list, and authorization attestation.</p>
+      <a class="button" href="{{ root }}screens/target-new.html">Open new target</a>
+    </article>
+    <article class="card">
+      <h2>Scan detail</h2>
+      <p>Progress, state, and findings for one scan.</p>
+      <a class="button" href="{{ root }}screens/scan-detail.html">Open scan</a>
+    </article>
+    <article class="card">
+      <h2>Finding detail</h2>
+      <p>Evidence, remediation, and triage actions.</p>
+      <a class="button" href="{{ root }}screens/finding-detail.html">Open finding</a>
+    </article>
+    <article class="card">
+      <h2>Template</h2>
+      <p>Starter layout for a new screen.</p>
+      <a class="button" href="{{ root }}screens/_template.html">Open template</a>
+    </article>
+    <article class="card">
+      <h2>Design system</h2>
+      <p>Tokens, components, and layouts in the monochrome playground.</p>
+      <a class="button" href="{{ root }}playground/index.html">Open playground</a>
+    </article>
+  </section>
+
+  <section aria-labelledby="screens-heading">
+    <h2 id="screens-heading">Registered screens</h2>
+    <table class="table">
+      <thead>
+        <tr><th>Template</th><th>Doc id</th><th>Route</th><th>Notes</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>index.html</code></td>
+          <td>—</td>
+          <td><code>/screens/</code></td>
+          <td>This catalogue hub</td>
+        </tr>
+        <tr>
+          <td><code>dashboard.html</code></td>
+          <td><code>screen-dashboard</code></td>
+          <td><code>/</code></td>
+          <td>Targets, scans, findings summary</td>
+        </tr>
+        <tr>
+          <td><code>target-new.html</code></td>
+          <td><code>screen-target-new</code></td>
+          <td><code>/targets/new</code></td>
+          <td>Seeds, scope, authorization</td>
+        </tr>
+        <tr>
+          <td><code>scan-detail.html</code></td>
+          <td><code>screen-scan-detail</code></td>
+          <td><code>/scans/{id}</code></td>
+          <td>Progress + findings</td>
+        </tr>
+        <tr>
+          <td><code>finding-detail.html</code></td>
+          <td><code>screen-finding-detail</code></td>
+          <td><code>/findings/{id}</code></td>
+          <td>Evidence + triage</td>
+        </tr>
+        <tr>
+          <td><code>_template.html</code></td>
+          <td><code>screen-&lt;slug&gt;</code></td>
+          <td><code>&lt;/path&gt;</code></td>
+          <td>Copy this for a new screen</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+{% endblock %}

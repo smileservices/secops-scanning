@@ -1,0 +1,90 @@
+# Local development stack. Product-shaped, not throwaway.
+#
+# `make up`        -> dependencies + proxy only (fast path)
+# `make target`    -> authorized vulnerable target (OWASP Juice Shop)
+# `make up-full`   -> everything, including scanner services (once wired)
+#
+# The target is the ONLY host the scanner may contact locally, and only because
+# it is explicitly authorized for this environment. Never reuse this flag or
+# this target setup against a real system.
+name: secops-dev
+
+services:
+  proxy:
+    image: caddy:2
+    ports:
+      - "${APP_PORT:-4000}:4000"
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-secops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-secops}
+      POSTGRES_DB: ${POSTGRES_DB:-secops}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./pg-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-secops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    command: ["redis-server", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:${REDIS_PORT:-6379}:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  # Authorized, deliberately vulnerable target. Dev only. Start with
+  # `make target`. Bound to loopback so it is not exposed on the network.
+  target:
+    profiles: ["target"]
+    image: bkimminich/juice-shop:latest
+    ports:
+      - "127.0.0.1:${TARGET_PORT:-3000}:3000"
+    restart: unless-stopped
+    # Optional hardening: keep the target on its own network so the scanner
+    # must still cross the egress boundary to reach it.
+    # networks: ["targetnet"]
+
+  # Scanner application services — enable with `make up-full` once wired.
+  # api:
+  #   profiles: ["full"]
+  #   build: ../backend
+  #   environment:
+  #     DATABASE_URL: postgres://${POSTGRES_USER:-secops}:${POSTGRES_PASSWORD:-secops}@postgres:5432/${POSTGRES_DB:-secops}
+  #     REDIS_URL: redis://redis:6379
+  #   depends_on:
+  #     postgres: { condition: service_healthy }
+  #     redis: { condition: service_healthy }
+  #
+  # egress:
+  #   profiles: ["full"]
+  #   build: ../egress
+  #   environment:
+  #     SECOPS_ALLOW_PRIVATE_TARGETS: ${SECOPS_ALLOW_PRIVATE_TARGETS:-0}
+  #   depends_on:
+  #     redis: { condition: service_healthy }
+
+volumes:
+  pgdata:
+
+# networks:
+#   targetnet:
+#     internal: true
